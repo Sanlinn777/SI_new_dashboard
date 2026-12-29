@@ -143,7 +143,8 @@ State = st.sidebar.multiselect(
 
 State = handle_all_selection(State, State_options)
 
-df_tsp_sort = df_si.query( "StatesRegions == @State").sort_values('Tsp', ascending= True)
+df_tsp_sort = df_si[df_si["StatesRegions"].isin(State)].sort_values("Tsp")
+
 
 
 Township_options = list(df_tsp_sort["Tsp"].unique())
@@ -172,9 +173,16 @@ selected_sex = st.sidebar.multiselect(
     default=['Male','Female'])
 
 # Apply filter
-df_si = df_si.query( "Type_of_Referral == @Referral_Type & StatesRegions == @State & Tsp == @Township & YEAR == @Year & Age >= @selected_age[0] & Age <= @selected_age[1] & Sex in @selected_sex"
+#df_si = df_si.query( "Type_of_Referral == @Referral_Type & StatesRegions == @State & Tsp == @Township & YEAR == @Year & Age >= @selected_age[0] & Age <= @selected_age[1] & Sex in @selected_sex")
+mask = (
+    df_si["Type_of_Referral"].isin(Referral_Type)
+    & df_si["StatesRegions"].isin(State)
+    & df_si["Tsp"].isin(Township)
+    & df_si["YEAR"].isin(Year)
+    & df_si["Age"].between(*selected_age)
+    & df_si["Sex"].isin(selected_sex)
 )
-
+df_si = df_si.loc[mask]
 
 # ---- MAINPAGE ----
 st.title(":bow_and_arrow: All Type of Scheme 1 Referral")
