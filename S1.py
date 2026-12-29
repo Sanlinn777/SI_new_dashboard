@@ -18,7 +18,7 @@ def categorize_age_group(age):
     elif age >= 15 and age <= 60:
         return '15-60 yrs'
     else:
-        return '> 60 yrs'
+        return '60+ yrs'
     
 def categorize_age_group_detail(age):
     if age >= 0 and age < 5:
@@ -38,7 +38,7 @@ def categorize_age_group_detail(age):
     elif age >= 55 and age < 65:
         return '55-64 yrs'
     else:
-        return '> 65 yrs'
+        return '65+ yrs'
 
 @st.cache_data # Cache the data to improve performance
 def load_data():
