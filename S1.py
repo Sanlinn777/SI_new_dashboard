@@ -170,7 +170,7 @@ selected_age = st.sidebar.slider(
 selected_sex = st.sidebar.multiselect(
     "Select the Gender:",
     options=df_si["Sex"].unique(),
-    default=['Male','Female'])
+    default=df_si["Sex"].unique())
 
 # Apply filter
 #df_si = df_si.query( "Type_of_Referral == @Referral_Type & StatesRegions == @State & Tsp == @Township & YEAR == @Year & Age >= @selected_age[0] & Age <= @selected_age[1] & Sex in @selected_sex")
