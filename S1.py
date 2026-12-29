@@ -88,7 +88,7 @@ def load_data():
     df['age_group'] = df['Age'].apply(categorize_age_group)
     df['age_group_detail'] = df['Age'].apply(categorize_age_group_detail)
 
-        return df
+    return df
 
 df_si = load_data()
 
