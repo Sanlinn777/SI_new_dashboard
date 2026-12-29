@@ -72,17 +72,31 @@ def load_data():
     df['TBsite']= df['TBsite'].str.upper()
     df['Bacteriological']= df['Bacteriological'].str.upper()
 
-    df['Sex'].replace('F','Female', inplace = True)
-    df['Sex'].replace('M','Male', inplace = True)
-    df['ReachToTBCenter'].replace('Y','Successful_Referral', inplace = True)
-    df['ReachToTBCenter'].replace('N','Dropout', inplace = True)
-    df['Feedback'].replace('N_TB','Non_TB', inplace = True)
-    df['TBsite'].replace('P','Pulmonary', inplace = True)
-    df['TBsite'].replace('EP','Extrapulmonary', inplace = True)
-    df['Bacteriological'].replace('B','Bact_confirm', inplace = True)
-    df['Bacteriological'].replace('C','Clinical_Dx', inplace = True)
-    
-    df['StatesRegions'].replace('NayPyitaw','Naypyitaw', inplace = True)   
+    #df['Sex'].replace('F','Female', inplace = True)
+    #df['Sex'].replace('M','Male', inplace = True)
+    #df['ReachToTBCenter'].replace('Y','Successful_Referral', inplace = True)
+    #df['ReachToTBCenter'].replace('N','Dropout', inplace = True)
+    #df['Feedback'].replace('N_TB','Non_TB', inplace = True)
+    #df['TBsite'].replace('P','Pulmonary', inplace = True)
+    #df['TBsite'].replace('EP','Extrapulmonary', inplace = True)
+    #df['Bacteriological'].replace('B','Bact_confirm', inplace = True)
+    #df['Bacteriological'].replace('C','Clinical_Dx', inplace = True)    
+    #df['StatesRegions'].replace('NayPyitaw','Naypyitaw', inplace = True)   
+
+    df = df.assign(
+    Sex=df["Sex"].replace({"F": "Female", "M": "Male"}),
+    ReachToTBCenter=df["ReachToTBCenter"].replace({
+        "Y": "Successful_Referral",
+        "N": "Dropout",
+    }),
+    Feedback=df["Feedback"].replace({"N_TB": "Non_TB"}),
+    TBsite=df["TBsite"].replace({"P": "Pulmonary", "EP": "Extrapulmonary"}),
+    Bacteriological=df["Bacteriological"].replace({
+        "B": "Bact_confirm",
+        "C": "Clinical_Dx",
+    }),
+    StatesRegions=df["StatesRegions"].replace({"NayPyitaw": "Naypyitaw"}),
+    )
     
     df['TB_cat']= df['TBsite']+" "+ df['Bacteriological']
     df['age_group'] = df['Age'].apply(categorize_age_group)
