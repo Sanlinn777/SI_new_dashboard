@@ -43,7 +43,7 @@ def categorize_age_group_detail(age):
 @st.cache_data # Cache the data to improve performance
 def load_data():
    # Load the data
-    df = pd.read_excel("SI ver2023_START FROM 2019.xlsx","Data Entry")
+    df = pd.read_excel("SI ver2023_START FROM 2019.xlsx","Data Entry", engine="openpyxl" )
     # Drop rows where 'year' is NaN
     df.dropna(subset=['YEAR'], inplace=True)
     # Rename columns
