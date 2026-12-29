@@ -59,7 +59,7 @@ def load_data():
     #df.columns = df.columns.str.split('\n').str[0].str.lower().str.replace(' ', '_')
 
     #Remove unnecessary column
-    df.drop(['GP','Remark', 'Referral Register No.'], axis= 1, inplace=True)
+    df.drop(['GP','Remark', 'Referral Register No.'], axis= 1, inplace=True, errors="ignore")
     # Convert Year to Int
     df['YEAR'] = df['YEAR'].astype(int)
      # Convert 'date' to datetime
